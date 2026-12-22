@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Learning centre | SolarSmart Ghana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Plain-language guides to solar batteries, panel sizing, saving energy and solar terms, written for homes and businesses in Ghana.">
+<meta name="theme-color" content="#071A33">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/Icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/firebase-config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<div class="app" data-page="learn" data-title="Learning centre" data-back="index.html" data-width="medium">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="main-col">
+    <header class="topbar" id="topbar"></header>
+    <main class="page" id="main">
+      <div class="page-intro">
+        <h1>Solar, explained simply.</h1>
+        <p>Practical guides to help you plan, buy and care for your system.</p>
+      </div>
+      <div class="articles">
+        <a class="article-card" href="#battery-basics"><span class="avatar"><span data-ic="battery_saver"></span></span><div><strong>Battery basics</strong><span>Lithium, gel or AGM? Choose storage that fits your use.</span></div><span data-ic="arrow_forward_ios"></span></a>
+        <a class="article-card" href="#how-many-panels"><span class="avatar"><span data-ic="solar_power:fill"></span></span><div><strong>How many panels?</strong><span>Understand sunlight hours, losses and roof space.</span></div><span data-ic="arrow_forward_ios"></span></a>
+        <a class="article-card" href="#lower-your-bill"><span class="avatar"><span data-ic="savings"></span></span><div><strong>Lower your energy bill</strong><span>Five practical ways to reduce the system size you need.</span></div><span data-ic="arrow_forward_ios"></span></a>
+      </div>
+
+      <div class="learn-layout section">
+        <div>
+          <article class="card guide" id="battery-basics">
+            <div class="guide__head"><span class="avatar"><span data-ic="battery_saver"></span></span><h2>Battery basics</h2></div>
+            <div class="prose">
+              <p>Your battery stores daytime solar energy for the evening and for dumsor. How much of its rated capacity you can actually use depends on the chemistry, so two batteries with the same kWh label can give very different backup.</p>
+              <div class="table-wrap">
+                <table class="compare">
+                  <thead><tr><th>Battery type</th><th>Usable capacity</th><th>Typical life</th><th>Best for</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>LiFePO4 (lithium)</strong></td><td>About 90%</td><td>3,000 to 6,000 cycles</td><td>Daily cycling, long backup</td></tr>
+                    <tr><td><strong>Gel</strong></td><td>About 50%</td><td>About 1,000 cycles</td><td>Lower upfront cost</td></tr>
+                    <tr><td><strong>AGM</strong></td><td>About 55%</td><td>About 500 cycles</td><td>Occasional backup</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3>A worked example</h3>
+              <div class="calc-box">12V 200Ah gel battery: 12 V &times; 200 Ah = 2,400 Wh, of which 50% = 1,200 Wh usable.<br>25.6V 100Ah LiFePO4 battery: 25.6 V &times; 100 Ah = 2,560 Wh, of which 90% = 2,304 Wh usable.</div>
+              <p>The lithium battery gives almost twice the usable energy from a similar label, lasts several times longer and needs no topping up. It costs more at the start but usually less per kWh over its life.</p>
+              <h3>How our calculator sizes storage</h3>
+              <p>It takes the larger of your night-time use and your chosen backup hours, divides by the battery's usable share and by 90% inverter efficiency, then rounds up to whole battery modules.</p>
+              <h3>Battery care</h3>
+              <ul>
+                <li>Keep batteries indoors, shaded and ventilated. Heat shortens life faster than anything else.</li>
+                <li>Don't mix old and new batteries, or different brands, in one bank.</li>
+                <li>Lead-acid (gel and AGM) batteries last longer if you avoid draining them below half.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card guide" id="how-many-panels">
+            <div class="guide__head"><span class="avatar"><span data-ic="solar_power:fill"></span></span><h2>How many panels?</h2></div>
+            <div class="prose">
+              <p>Panel count follows from three numbers: the energy you use per day, the peak sun hours where you live, and the losses between the panel and your sockets.</p>
+              <div class="calc-box">Array size = daily energy &divide; sun hours &divide; 0.78 (heat, dust, cable and inverter losses) &times; 1.15 safety margin</div>
+              <h3>A worked example</h3>
+              <p>Six LED bulbs, a TV, a fridge and two ceiling fans use about 3,480 Wh a day. In Accra, at about 5.2 peak sun hours:</p>
+              <div class="calc-box">3,480 &divide; 5.2 &divide; 0.78 &times; 1.15 = 987 W, so two 550W panels (1.1 kW).</div>
+              <h3>Sun hours in Ghana</h3>
+              <p>Most of southern Ghana gets about 4.5 to 5.5 peak sun hours a day and the north gets more. Harmattan haze from December to February lowers output, so choose a lower figure if you need full power in those months.</p>
+              <h3>Roof space and shade</h3>
+              <ul>
+                <li>Allow about 2.6 m&sup2; of roof for each 550W panel, including spacing.</li>
+                <li>Face panels south with a tilt of 10 to 15 degrees so rain washes the dust off.</li>
+                <li>Keep panels clear of shade from trees, water tanks and walls between 9 am and 3 pm. Shade on one panel pulls down the whole string.</li>
+              </ul>
+              <p><a href="calculator.html">Try the solar calculator</a> to size panels for your own appliances.</p>
+            </div>
+          </article>
+
+          <article class="card guide" id="lower-your-bill">
+            <div class="guide__head"><span class="avatar"><span data-ic="savings"></span></span><h2>Lower your energy bill</h2></div>
+            <div class="prose">
+              <p>Every watt-hour you save is a smaller panel array and battery to buy. These five changes cost little and make the biggest difference.</p>
+              <ol>
+                <li><strong>Switch to LED bulbs.</strong> Six 60 W bulbs for 6 hours use 2.16 kWh a day; six 10 W LEDs use 0.36 kWh. That saving alone is about one fewer 550W panel.</li>
+                <li><strong>Choose efficient cooling.</strong> Fridges and freezers run all day and night, so they are often the largest load. An inverter or DC model can use half the energy of an old unit.</li>
+                <li><strong>Keep heating appliances off the battery.</strong> A kettle (1,800 W), iron (1,200 W) or hair dryer draws more than a small inverter can supply. Use them on grid power or at midday.</li>
+                <li><strong>Run heavy loads in the sunshine.</strong> Wash clothes and pump water between 10 am and 2 pm, straight from the panels, instead of from stored energy at night.</li>
+                <li><strong>Cut standby and cooling waste.</strong> Switch decoders and sound systems off at the wall, use ceiling fans where you can, and set air conditioners to 24 to 25&deg;C.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="card guide" id="solar-terms">
+            <div class="guide__head"><span class="avatar"><span data-ic="menu_book"></span></span><h2>Solar terms</h2></div>
+            <dl class="glossary">
+              <div><dt>W (watt)</dt><dd>How much power something draws at a moment. A ceiling fan is about 70 W.</dd></div>
+              <div><dt>Wh and kWh</dt><dd>Energy used over time. A 70 W fan running 8 hours uses 560 Wh, or 0.56 kWh.</dd></div>
+              <div><dt>kVA</dt><dd>The rating of an inverter: the most power it can supply at once.</dd></div>
+              <div><dt>Ah (amp-hour)</dt><dd>Battery charge. Multiply by battery voltage to get Wh: 12 V &times; 200 Ah = 2,400 Wh.</dd></div>
+              <div><dt>Peak sun hours</dt><dd>Hours of full-strength sunshine a day, after averaging out morning and evening light.</dd></div>
+              <div><dt>Depth of discharge</dt><dd>The share of a battery you can use without shortening its life.</dd></div>
+              <div><dt>MPPT controller</dt><dd>Charges the battery from the panels and squeezes the most power out of them as light changes.</dd></div>
+              <div><dt>Surge</dt><dd>The extra power a motor needs to start. Fridges and pumps can surge to three times their rating.</dd></div>
+              <div><dt>Hybrid system</dt><dd>Uses solar, battery and the grid together, switching between them automatically.</dd></div>
+              <div><dt>Off-grid and grid-tied</dt><dd>Off-grid runs on solar and battery alone. Grid-tied feeds the grid and has no battery backup.</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <aside>
+          <nav class="card toc" aria-label="Guides">
+            <a href="#battery-basics">Battery basics</a>
+            <a href="#how-many-panels">How many panels?</a>
+            <a href="#lower-your-bill">Lower your energy bill</a>
+            <a href="#solar-terms">Solar terms</a>
+          </nav>
+          <div class="advisor">
+            <span data-ic="support_agent"></span>
+            <h3>Still unsure?</h3>
+            <p>A SolarSmart advisor can review your energy needs.</p>
+            <a class="btn btn--yellow" href="quote.html">Talk to an advisor</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

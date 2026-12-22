@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a solar professional | SolarSmart Ghana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Book a site survey, solar installation, maintenance visit, fault diagnosis or battery replacement anywhere in Ghana.">
+<meta name="theme-color" content="#071A33">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/Icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/firebase-config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/book.js" defer></script>
+</head>
+<body>
+<div class="app" data-page="book" data-title="Book a solar professional" data-back="index.html" data-width="narrow">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="main-col">
+    <header class="topbar" id="topbar"></header>
+    <main class="page" id="main">
+      <div class="photo-plain">
+        <img src="assets/img/installation-team-1400.webp" srcset="assets/img/installation-team-800.webp 800w, assets/img/installation-team-1400.webp 1400w" sizes="(min-width: 980px) 740px, 100vw" alt="Two technicians in hard hats and harnesses fitting solar panels on a roof">
+      </div>
+      <div class="page-intro" style="margin-top: 0">
+        <h1 style="font-size: 24px; font-weight: 800">Safe work starts with a good survey.</h1>
+        <p>Our team confirms loads, roof condition, shading, cable routes, protection and earthing.</p>
+      </div>
+      <form class="form" id="book" novalidate>
+        <div class="form-grid form-grid--2">
+          <div class="field">
+            <label for="b-service">Service</label>
+            <select class="input" id="b-service" name="service">
+              <option>Site survey</option>
+              <option>Solar installation</option>
+              <option>System maintenance</option>
+              <option>Fault diagnosis</option>
+              <option>Battery replacement</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="b-when">Preferred visit</label>
+            <select class="input" id="b-when" name="when">
+              <option>Next available</option>
+              <option>Weekday morning</option>
+              <option>Weekday afternoon</option>
+              <option>Saturday</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="b-phone">Phone number</label>
+          <div class="prefixed"><span>+233</span><input class="input" id="b-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="24 123 4567" required data-check="phone" data-msg="Enter a phone number so we can confirm the visit."></div>
+          <span class="err" id="b-phone-err" hidden></span>
+        </div>
+        <div class="field">
+          <label for="b-location">GhanaPost GPS / location</label>
+          <input class="input" id="b-location" name="location" placeholder="e.g. AK-039-5028 or nearest landmark" required data-msg="Enter a GhanaPost GPS code or directions to the site.">
+          <span class="err" id="b-location-err" hidden></span>
+        </div>
+        <div class="field">
+          <label for="b-notes">Notes for the technician</label>
+          <textarea class="input" id="b-notes" name="notes" rows="3" placeholder="Roof type, access, existing equipment or faults you have noticed"></textarea>
+        </div>
+        <button class="btn btn--block" type="submit">Request this service</button>
+      </form>
+    </main>
+  </div>
+</div>
+</body>
+</html>

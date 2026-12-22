@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Track order | SolarSmart Ghana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Follow delivery and installation updates for your SolarSmart order.">
+<meta name="theme-color" content="#071A33">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/Icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/firebase-config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/track.js" defer></script>
+</head>
+<body>
+<div class="app" data-page="track" data-title="Track order" data-back="index.html" data-width="narrow">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="main-col">
+    <header class="topbar" id="topbar"></header>
+    <main class="page" id="main">
+      <div class="page-intro">
+        <h1 style="font-size: 24px; font-weight: 800">Where is my order?</h1>
+        <p>Enter the reference from your confirmation message.</p>
+      </div>
+      <form class="track-form" id="track" novalidate>
+        <label class="sr-only" for="t-ref">Order reference</label>
+        <input class="input" id="t-ref" name="ref" placeholder="e.g. SSG-240718" autocomplete="off" spellcheck="false" required data-msg="Enter the order reference, such as SSG-240718.">
+        <button class="btn" type="submit" aria-label="Track order"><span data-ic="arrow_forward"></span></button>
+      </form>
+      <span class="err" id="t-ref-err" hidden style="display:block;margin-top:6px"></span>
+      <div id="result">
+        <div class="track-empty">
+          <span data-ic="local_shipping"></span>
+          <p>Delivery and installation updates will appear here.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

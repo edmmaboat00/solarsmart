@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solar shop | SolarSmart Ghana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Solar panels, hybrid inverters, LiFePO4 batteries, MPPT controllers, cables, protection and complete home kits, priced in cedis with delivery across Ghana.">
+<meta name="theme-color" content="#071A33">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/Icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/firebase-config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/shop.js" defer></script>
+</head>
+<body>
+<div class="app" data-page="shop" data-title="Solar shop" data-tabs>
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="main-col">
+    <header class="topbar" id="topbar"></header>
+    <main class="page" id="main">
+      <h1 class="sr-only">Solar shop</h1>
+      <div class="search-field">
+        <span data-ic="search"></span>
+        <label class="sr-only" for="shop-q">Search products</label>
+        <input class="input" id="shop-q" type="search" placeholder="Search products, brands or capacity..." autocomplete="off">
+      </div>
+      <div class="chips chips--bleed" id="cats" role="toolbar" aria-label="Filter by category" style="margin-top: 12px"></div>
+      <div class="shop-bar">
+        <strong id="count" class="num" aria-live="polite"></strong>
+        <label class="sr-only" for="sort">Sort products</label>
+        <select class="select-sm" id="sort">
+          <option value="recommended">Recommended</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+          <option value="rating">Rating</option>
+        </select>
+      </div>
+      <div class="pgrid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <span class="avatar"><span data-ic="search"></span></span>
+        <h2>No products match</h2>
+        <p>Try a different word or capacity, or clear the category filter.</p>
+        <button class="btn btn--outline" type="button" id="reset">Show all products</button>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

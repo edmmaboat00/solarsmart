@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Secure checkout | SolarSmart Ghana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Enter delivery details and choose Mobile Money, card, bank transfer or a deposit.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071A33">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/Icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/firebase-config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/checkout.js" defer></script>
+</head>
+<body>
+<div class="app" data-page="checkout" data-title="Secure checkout" data-back="cart.html" data-width="medium">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="main-col">
+    <header class="topbar" id="topbar"></header>
+    <main class="page" id="main">
+      <h1 class="sr-only">Secure checkout</h1>
+      <div id="empty" class="empty" hidden>
+        <span class="avatar"><span data-ic="shopping_bag"></span></span>
+        <h2>Your cart is empty</h2>
+        <p>Add products or a calculated package before checking out.</p>
+        <a class="btn" href="shop.html">Shop products</a>
+      </div>
+      <form id="checkout" class="two-col" novalidate>
+        <div class="stack" style="gap: 22px">
+          <section class="form" aria-labelledby="delivery-h">
+            <h2 id="delivery-h" style="font-size: 18px">Delivery details</h2>
+            <div class="field">
+              <label for="co-name">Full name</label>
+              <input class="input" id="co-name" name="name" autocomplete="name" required data-msg="Enter the name we should deliver to.">
+              <span class="err" id="co-name-err" hidden></span>
+            </div>
+            <div class="field">
+              <label for="co-phone">Phone number</label>
+              <div class="prefixed"><span>+233</span><input class="input" id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="24 123 4567" required data-check="phone" data-msg="Enter a phone number for delivery updates."></div>
+              <span class="err" id="co-phone-err" hidden></span>
+            </div>
+            <div class="form-grid form-grid--2">
+              <div class="field">
+                <label for="co-address">GhanaPost GPS / delivery address</label>
+                <input class="input" id="co-address" name="address" placeholder="e.g. GA-183-8164" required data-msg="Enter a GhanaPost GPS code or street address.">
+                <span class="err" id="co-address-err" hidden></span>
+              </div>
+              <div class="field">
+                <label for="co-region">Region</label>
+                <select class="input" id="co-region" name="region"></select>
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" id="co-install" name="install"><span>Add professional installation<small>An installer calls to book a site survey before delivery.</small></span></label>
+          </section>
+
+          <fieldset class="form" style="border:0;margin:0;padding:0" aria-labelledby="pay-h">
+            <h2 id="pay-h" style="font-size: 18px">Payment method</h2>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="payment" value="Mobile Money" checked><span class="avatar"><span data-ic="smartphone"></span></span><span><strong>Mobile Money</strong><span>MTN MoMo, Telecel Cash or AT Money</span></span></label>
+              <label class="choice"><input type="radio" name="payment" value="Card"><span class="avatar"><span data-ic="credit_card"></span></span><span><strong>Card</strong><span>Visa or Mastercard</span></span></label>
+              <label class="choice"><input type="radio" name="payment" value="Bank transfer"><span class="avatar"><span data-ic="account_balance"></span></span><span><strong>Bank transfer</strong><span>Account details sent by SMS</span></span></label>
+              <label class="choice"><input type="radio" name="payment" value="Pay deposit"><span class="avatar"><span data-ic="savings"></span></span><span><strong>Pay deposit</strong><span>Part now, balance before delivery</span></span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <aside class="stack">
+          <div class="card card--pad summary" id="summary"></div>
+          <button class="btn btn--block" type="submit" id="pay"></button>
+          <p class="note note--small"><span data-ic="info"></span><span>This preview records your order in this browser only. No payment is taken.</span></p>
+        </aside>
+      </form>
+    </main>
+  </div>
+</div>
+</body>
+</html>

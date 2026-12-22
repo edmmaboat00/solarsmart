@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Request a quotation | SolarSmart Ghana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Ask a SolarSmart advisor for a professional solar quotation for your home, business, water pumping or street lighting project in Ghana.">
+<meta name="theme-color" content="#071A33">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/Icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/firebase-config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/quote.js" defer></script>
+</head>
+<body>
+<div class="app" data-page="quote" data-title="Request a quotation" data-back="index.html" data-width="narrow">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="main-col">
+    <header class="topbar" id="topbar"></header>
+    <main class="page" id="main">
+      <div class="photo-head">
+        <img src="assets/img/solar-package-800.webp" alt="">
+        <div class="photo-head__shade"></div>
+        <div class="photo-head__body">
+          <span data-ic="request_quote:fill"></span>
+          <h1>A clear, professional quote.</h1>
+          <p>Reviewed by a solar advisor before it reaches you.</p>
+        </div>
+      </div>
+      <form class="form" id="quote" novalidate>
+        <div class="field">
+          <label for="q-project">Project type</label>
+          <select class="input" id="q-project" name="project">
+            <option>Home solar system</option>
+            <option>Business backup</option>
+            <option>Water pumping</option>
+            <option>Solar street lighting</option>
+            <option>School or clinic</option>
+            <option>Maintenance</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="q-name">Full name</label>
+          <input class="input" id="q-name" name="name" autocomplete="name" required data-msg="Enter your name so the advisor knows who to ask for.">
+          <span class="err" id="q-name-err" hidden></span>
+        </div>
+        <div class="form-grid form-grid--2">
+          <div class="field">
+            <label for="q-phone">Phone number</label>
+            <div class="prefixed"><span>+233</span><input class="input" id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="24 123 4567" required data-check="phone" data-msg="Enter a phone number so the advisor can call you."></div>
+            <span class="err" id="q-phone-err" hidden></span>
+          </div>
+          <div class="field">
+            <label for="q-email">Email address (optional)</label>
+            <input class="input" id="q-email" name="email" type="email" autocomplete="email">
+          </div>
+        </div>
+        <div class="field">
+          <label for="q-message">Tell us what you want to power</label>
+          <textarea class="input" id="q-message" name="message" rows="4" placeholder="Appliances, location, challenges and budget?"></textarea>
+        </div>
+        <label class="check" id="q-include-wrap" hidden><input type="checkbox" id="q-include" name="include" checked><span>Include my latest calculator result<small id="q-result"></small></span></label>
+        <p class="hint" id="q-no-result" hidden>Tip: <a href="calculator.html">run the solar calculator</a> first and your sizing is attached to the request.</p>
+        <button class="btn btn--block" type="submit">Submit quotation request</button>
+      </form>
+    </main>
+  </div>
+</div>
+</body>
+</html>

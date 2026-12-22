@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product admin | SolarSmart Ghana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#071A33">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/firebase-config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/admin.js" type="module"></script>
+</head>
+<body>
+<div class="app" data-page="admin" data-title="Product admin" data-back="index.html" data-width="medium">
+  <div class="main-col">
+    <header class="topbar" id="topbar"></header>
+    <main class="page" id="main">
+      <h1 class="sr-only">Product admin</h1>
+
+      <div class="admin-status" id="loading">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Connecting to Firebase&hellip;</p>
+      </div>
+
+      <section class="card card--pad admin-panel" id="setup" hidden>
+        <h2>Connect Firebase first</h2>
+        <p>The admin page needs your Firebase project details. Open <code>website/assets/js/firebase-config.js</code>, paste the values from Firebase console &rsaquo; Project settings &rsaquo; Your apps, then reload this page.</p>
+        <p class="muted small">Until then the shop shows the products built into <code>data.js</code>.</p>
+      </section>
+
+      <section class="card card--pad admin-panel" id="signin" hidden>
+        <h2>Sign in</h2>
+        <p>For SolarSmart staff who manage the product catalogue.</p>
+        <form class="form" id="signin-form" novalidate>
+          <div class="field">
+            <label for="a-email">Email</label>
+            <input class="input" id="a-email" name="email" type="email" autocomplete="username" required data-msg="Enter your admin email address.">
+            <span class="err" id="a-email-err" hidden></span>
+          </div>
+          <div class="field">
+            <label for="a-password">Password</label>
+            <input class="input" id="a-password" name="password" type="password" autocomplete="current-password" required data-msg="Enter your password.">
+            <span class="err" id="a-password-err" hidden></span>
+          </div>
+          <p class="err" id="signin-err" hidden></p>
+          <button class="btn btn--block" type="submit" id="signin-btn">Sign in</button>
+          <button class="btn btn--text" type="button" id="reset-btn">Forgot password?</button>
+        </form>
+      </section>
+
+      <section class="card card--pad admin-panel" id="denied" hidden>
+        <h2>This account isn&rsquo;t an admin yet</h2>
+        <p>You&rsquo;re signed in as <strong id="denied-email"></strong>, but this account can&rsquo;t edit products.</p>
+        <p>To give it access, open Firebase console &rsaquo; Firestore Database, add a document to the <code>admins</code> collection, and use this user ID as the document ID:</p>
+        <div class="copy-row"><code id="denied-uid"></code><button class="btn btn--outline btn--sm" type="button" id="copy-uid">Copy</button></div>
+        <p class="muted small">Then reload this page.</p>
+        <button class="btn btn--outline" type="button" data-signout>Sign out</button>
+      </section>
+
+      <section id="manager" hidden>
+        <div class="admin-bar">
+          <div class="admin-bar__title">
+            <h2>Products</h2>
+            <span class="muted small num" id="count"></span>
+          </div>
+          <button class="btn" type="button" id="add-btn"><span data-ic="add"></span>Add product</button>
+        </div>
+        <div class="admin-filters">
+          <div class="search-field">
+            <span data-ic="search"></span>
+            <label class="sr-only" for="admin-q">Search products</label>
+            <input class="input" id="admin-q" type="search" placeholder="Search by name, category or spec" autocomplete="off">
+          </div>
+          <label class="sr-only" for="admin-cat">Category</label>
+          <select class="input" id="admin-cat"></select>
+        </div>
+        <div class="card admin-list" id="list"></div>
+        <div class="card card--pad empty" id="empty" hidden>
+          <span class="avatar"><span data-ic="inventory_2"></span></span>
+          <h2>No products in Firestore yet</h2>
+          <p>Start from the 18 products in the current shop, then edit or add to them.</p>
+          <button class="btn" type="button" id="import-btn">Import the 18 starter products</button>
+        </div>
+        <p class="muted small admin-foot">Signed in as <strong id="who"></strong>. Changes show in the shop within five minutes, and straight away in this browser.</p>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

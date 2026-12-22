@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solar calculator | SolarSmart Ghana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Add your appliances and hours of use to size the solar panels, inverter, battery and charge controller you need, with Economy, Standard and Premium price estimates in cedis.">
+<meta name="theme-color" content="#071A33">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icons/Icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/icons.js" defer></script>
+<script src="assets/js/data.js" defer></script>
+<script src="assets/js/firebase-config.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/engine.js" defer></script>
+<script src="assets/js/calculator.js" defer></script>
+</head>
+<body>
+<div class="app" data-page="calculator" data-title="Solar calculator" data-tabs data-width="medium">
+  <nav class="sidebar" id="sidebar"></nav>
+  <div class="main-col">
+    <header class="topbar" id="topbar"></header>
+    <main class="page" id="main">
+      <div class="steps" id="steps" aria-label="Calculator progress">
+        <div class="steps__bars"><i></i><i></i><i></i><i></i></div>
+        <div class="steps__labels"><span>Start</span><span>Appliances</span><span>Preferences</span><span>Review</span></div>
+      </div>
+
+      <section class="calc-intro" id="step-intro">
+        <div class="intro-card">
+          <img src="assets/img/solar-package-1600.webp" srcset="assets/img/solar-package-800.webp 800w, assets/img/solar-package-1600.webp 1600w" sizes="(min-width: 980px) 600px, 100vw" alt="">
+          <div class="hero__shade"></div>
+          <div class="intro-card__body">
+            <span data-ic="auto_awesome:fill"></span>
+            <h1>A right-sized system<br>in about 3 minutes.</h1>
+            <p>No electrical expertise needed.</p>
+          </div>
+        </div>
+        <div>
+          <h2 style="font-size: 18px">How it works</h2>
+          <ol class="how">
+            <li><b>1</b><span><strong>Add what you use</strong>Choose appliances, quantities and daily hours.</span></li>
+            <li><b>2</b><span><strong>Tell us your preferences</strong>Location, backup time and battery type.</span></li>
+            <li><b>3</b><span><strong>Compare three options</strong>See clear equipment, cost and performance estimates.</span></li>
+          </ol>
+          <a class="btn btn--block" href="#appliances">Start my solar calculation</a>
+          <p class="privacy-line"><span data-ic="lock"></span>Private - Free - No commitment</p>
+        </div>
+      </section>
+
+      <div id="step-body" hidden></div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
