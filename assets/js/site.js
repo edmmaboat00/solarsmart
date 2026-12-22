@@ -233,6 +233,28 @@
     }
   });
 
+  /* ---------- WhatsApp: forms open a chat with the shop, with the details already typed ----------
+     Nothing reaches the shop until the visitor presses send in WhatsApp, so messages on the page must say so. */
+  const waUrl = (text) => 'https://wa.me/' + D.contact.whatsapp + '?text=' + encodeURIComponent(text);
+  /* rows: strings, or [label, value] pairs; pairs with an empty value are left out. */
+  function waText(title, rows) {
+    return ['*' + title + '*'].concat(rows
+      .filter((r) => !Array.isArray(r) || String(r[1] || '').trim())
+      .map((r) => (Array.isArray(r) ? r[0] + ': ' + String(r[1]).trim() : r))).join('\n');
+  }
+  const localPhone = (v) => '0' + phoneDigits(v);
+  /* Call straight from the submit handler: browsers block windows opened later. The dialog's link covers a blocked window. */
+  function sendWhatsApp(text, opts) {
+    const url = waUrl(text);
+    window.open(url, '_blank', 'noopener');
+    return dialog({
+      icon: 'chat_bubble',
+      title: 'Press send in WhatsApp',
+      html: '<p>' + opts.html + '</p><p>If WhatsApp didn’t open, use the button below.</p>',
+      actions: [{ label: 'Open WhatsApp', href: url, external: true, cls: 'btn--outline' }].concat(opts.actions || [{ label: 'Done', value: 'done' }])
+    });
+  }
+
   /* ---------- toasts and dialogs ---------- */
   function toast(msg) {
     let region = document.querySelector('.toasts');
@@ -254,7 +276,7 @@
     }, 2800);
   }
 
-  /* actions: [{ label, value, href, cls, submit }]. A `submit` action runs opts.onSubmit(form)
+  /* actions: [{ label, value, href, external, cls, submit }]. `external` opens the link in a new tab. A `submit` action runs opts.onSubmit(form)
      (return false to keep the dialog open) and is the button Enter presses.
      Resolves with the chosen action's value, or '' when dismissed with Escape. */
   function dialog(opts) {
@@ -263,7 +285,7 @@
       const d = document.createElement('dialog');
       d.className = 'modal' + (opts.left ? ' modal--left' : '');
       const actions = list.map((a, i) => a.href
-        ? '<a class="btn ' + (a.cls || '') + '" href="' + esc(a.href) + '">' + esc(a.label) + '</a>'
+        ? '<a class="btn ' + (a.cls || '') + '" href="' + esc(a.href) + '"' + (a.external ? ' target="_blank" rel="noopener"' : '') + '>' + esc(a.label) + '</a>'
         : '<button class="btn ' + (a.cls || '') + '" type="' + (a.submit ? 'submit' : 'button') + '" data-i="' + i + '">' + esc(a.label) + '</button>').join('');
       d.innerHTML = (opts.icon === null ? '' : '<div class="modal__icon">' + ic(opts.icon || 'check_circle:fill') + '</div>') +
         '<h2>' + esc(opts.title) + '</h2>' +
@@ -479,11 +501,12 @@
   window.SS = {
     D, load, save, esc, money, trimNum, ic, hydrateIcons, on, emit,
     byId, bySlug, category, productUrl, shopUrl, productImg, productCard, query,
-    cart, wish, orders, newRef, phoneDigits, validate, toast, dialog, openSearch,
+    cart, wish, orders, newRef, phoneDigits, localPhone, validate, toast, dialog, openSearch, waUrl, waText, sendWhatsApp,
     ready, forgetCatalog, firebase: FB, catalogSource: () => catalogSource, starterProducts: () => starter.slice()
   };
 
   renderShell();
+  document.querySelectorAll('[data-wa]').forEach((a) => { a.href = waUrl(a.dataset.wa); });
   hydrateIcons();
   ready.then(updateBadges);
 }());

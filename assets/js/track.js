@@ -8,7 +8,7 @@
   function show(ref) {
     const order = SS.orders.find(ref);
     if (!order) {
-      err.textContent = 'We couldn’t find ' + ref + '. Check the reference in your SMS, or try the demo order SSG-240718.';
+      err.textContent = 'We couldn’t find ' + ref + '. Check the reference in your WhatsApp message, or try the demo order SSG-240718.';
       err.hidden = false;
       input.setAttribute('aria-invalid', 'true');
       return;
@@ -19,7 +19,8 @@
       '<p class="order__items" style="margin-top:6px">' + SS.esc(order.items) + ' - <span class="num">' + SS.money(order.total) + '</span></p>' +
       '<hr class="divider">' +
       '<ol class="timeline">' + order.steps.map((s) => '<li class="' + (s.done ? 'is-done' : '') + '"><i>' + (s.done ? SS.ic('check') : '') + '</i>' +
-        '<div><strong>' + SS.esc(s.title) + '</strong><span>' + SS.esc(s.sub) + '</span></div></li>').join('') + '</ol></div>';
+        '<div><strong>' + SS.esc(s.title) + '</strong><span>' + SS.esc(s.sub) + '</span></div></li>').join('') + '</ol>' +
+      (order.message ? '<a class="btn btn--outline btn--block" target="_blank" rel="noopener" href="' + SS.esc(SS.waUrl(order.message)) + '">Send this order on WhatsApp again</a>' : '') + '</div>';
   }
 
   form.addEventListener('submit', (e) => {

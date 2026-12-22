@@ -111,7 +111,11 @@ window.SS_DATA = (function () {
     }
   ];
 
+  /* The shop's WhatsApp number in international form, digits only. Orders, quotes, bookings and support open a chat with it. */
+  var contact = { whatsapp: '233249476705' };
+
   return {
+    contact: contact,
     categories: categories,
     products: products,
     appliances: appliances,

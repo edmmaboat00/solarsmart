@@ -1,4 +1,4 @@
-/* Quote request: offers to attach the latest calculator result saved by calculator.js. */
+/* Quote request, sent to the shop as a WhatsApp message: offers to attach the latest calculator result saved by calculator.js. */
 (function () {
   const form = document.getElementById('quote');
   const calc = SS.load('ss.calc.v1', null);
@@ -19,9 +19,16 @@
     const quotes = SS.load('ss.quotes.v1', []);
     quotes.unshift({ ref, project: form.elements.project.value, at: Date.now() });
     SS.save('ss.quotes.v1', quotes);
-    SS.dialog({
-      title: 'Quote request sent',
-      html: '<p>Reference <span class="ref">' + ref + '</span>. An advisor will call within one business day.</p>'
+    const f = form.elements;
+    SS.sendWhatsApp(SS.waText('Quote request ' + ref, [
+      ['Project', f.project.value],
+      ['Name', f.name.value],
+      ['Phone', SS.localPhone(f.phone.value)],
+      ['Email', f.email.value],
+      ['What to power', f.message.value],
+      ['Calculator result', r && f.include.checked ? document.getElementById('q-result').textContent : '']
+    ]), {
+      html: 'Your request <span class="ref">' + ref + '</span> is typed out and ready. An advisor receives it once you press send, then replies on WhatsApp.'
     }).then(() => { form.reset(); });
   });
 }());
